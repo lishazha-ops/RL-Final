@@ -14,7 +14,7 @@ from alphagen.rl.env.wrapper import AlphaEnv
 def run(args):
 
     # torch.cuda.set_device(args.cuda)
-    config_path = os.path.join('config', f'{args.model}.yaml')
+    config_path = os.path.join('qcm_config', f'{args.model}.yaml')
 
     with open(config_path) as f:
         config = yaml.load(f, Loader=yaml.SafeLoader)
