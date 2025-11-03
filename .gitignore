@@ -173,5 +173,8 @@ cython_debug/
 # PyPI configuration file
 .pypirc
 
-/AlphaQCM_data/*
-!AlphaQCM_data/qlib_data/cn_data/*
+AlphaQCM_data/qlib_data/*
+!AlphaQCM_data/qlib_data/cn_data/
+!AlphaQCM_data/qlib_data/cn_data/**
+AlphaQCM_data/tmp/
+AlphaQCM_data/alpha_logs/
