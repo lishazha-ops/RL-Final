@@ -270,7 +270,7 @@ if __name__ == "__main__":
     dm = DataManager(
         save_path="AlphaQCM_data/tmp",
         qlib_export_path="AlphaQCM_data/qlib_data/cn_data_rolling",
-        qlib_base_data_path="AlphaQCM_data/qlib_data/cn_data",
+        qlib_base_data_path=None,  # Set to None to fetch from baostock if no base data exists
         forward_adjust_date=today,
     )
     dm.fetch_and_save_data()

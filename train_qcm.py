@@ -20,20 +20,26 @@ def run(args):
         config = yaml.load(f, Loader=yaml.SafeLoader)
 
     # Create environments.
-    device = torch.device(f'cuda')
+    # Use CPU if CUDA not available
+    device = torch.device('cuda' if torch.cuda.is_available() else 'cpu')
+    print(f'Using device: {device}')
     close = Feature(FeatureType.CLOSE)
     target = Ref(close, -20) / close - 1
     instruments: float = 'all'
 
+    # Updated date ranges to match actual data (2023-01-03 to 2025-02-13)
     data_train = StockData(instrument=instruments,
-                           start_time='2010-01-01',
-                           end_time='2019-12-31')
+                           start_time='2023-01-03',
+                           end_time='2024-06-30',
+                           device=device)
     data_valid = StockData(instrument=instruments,
-                           start_time='2020-01-01',
-                           end_time='2020-12-31')
+                           start_time='2024-07-01',
+                           end_time='2024-09-30',
+                           device=device)
     data_test = StockData(instrument=instruments,
-                          start_time='2021-01-01',
-                          end_time='2022-12-31')
+                          start_time='2024-10-01',
+                          end_time='2025-02-13',
+                          device=device)
     train_calculator = QLibStockDataCalculator(data_train, target)
     valid_calculator = QLibStockDataCalculator(data_valid, target)
     test_calculator = QLibStockDataCalculator(data_test, target)
@@ -56,6 +62,7 @@ def run(args):
                            f"{name}-seed{args.seed}-{time}-N{config['N']}-lr{config['quantile_lr']}-per{config['use_per']}-gamma{config['gamma']}-step{config['multi_step']}")
 
     # Create the agent and run.
+    use_cuda = device.type == 'cuda'
     if name == 'qrdqn':
         agent = QRQCMAgent(env=train_env,
                            valid_calculator=valid_calculator,
@@ -63,7 +70,7 @@ def run(args):
                            log_dir=log_dir,
                            seed=args.seed,
                            std_lam=args.std_lam,
-                           cuda=True,
+                           cuda=use_cuda,
                            **config)
     elif name == 'iqn':
         agent = IQCMAgent(env=train_env,
@@ -72,7 +79,7 @@ def run(args):
                           log_dir=log_dir,
                           seed=args.seed,
                           std_lam=args.std_lam,
-                          cuda=True, **config)
+                          cuda=use_cuda, **config)
     elif name == 'fqf':
         agent = FQCMAgent(env=train_env,
                           valid_calculator=valid_calculator,
@@ -80,7 +87,7 @@ def run(args):
                           log_dir=log_dir,
                           seed=args.seed,
                           std_lam=args.std_lam,
-                          cuda=True, **config)
+                          cuda=use_cuda, **config)
     agent.run()
 
 

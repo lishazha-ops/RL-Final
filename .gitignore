@@ -172,3 +172,10 @@ cython_debug/
 
 # PyPI configuration file
 .pypirc
+
+# AlphaQCM - Large data files (exclude from git)
+AlphaQCM_data/
+*.pth
+*.ckpt
+*_logs/
+

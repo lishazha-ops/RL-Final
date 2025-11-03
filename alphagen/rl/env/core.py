@@ -1,4 +1,5 @@
 from typing import Tuple, Optional
+import torch
 import gymnasium as gym
 import math
 
@@ -18,9 +19,12 @@ class AlphaEnvCore(gym.Env):
 
     def __init__(self,
                  pool: AlphaPoolBase,
-                 device: torch.device = torch.device('cuda:0'),
+                 device: Optional[torch.device] = None,
                  print_expr: bool = False
                  ):
+        # Default to CPU if CUDA not available
+        if device is None:
+            device = torch.device('cuda' if torch.cuda.is_available() else 'cpu')
         super().__init__()
 
         self.pool = pool
